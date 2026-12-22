@@ -1,0 +1,24 @@
+{
+  "name": "marketsignal-ai",
+  "version": "1.0.0",
+  "description": "MarketSignal AI – Emerging Trend Detector with Firecrawl, Memento Memory, and LLM Analysis",
+  "main": "server/src/index.js",
+  "scripts": {
+    "start": "node server/src/index.js",
+    "server": "node server/src/index.js",
+    "seed": "node server/src/seed/seedData.js",
+    "build:client": "cd client && npm run build",
+    "dev:client": "cd client && npm run dev",
+    "test": "cd server && npm test"
+  },
+  "keywords": [
+    "ai",
+    "generative-ai",
+    "trend-detector",
+    "firecrawl",
+    "memento",
+    "market-intelligence"
+  ],
+  "author": "MarketSignal AI Team",
+  "license": "MIT"
+}

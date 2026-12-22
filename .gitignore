@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+client/.env
+client/.env.*
+
+# Runtime & local persisted data
+server/src/data/runtime_config.json
+server/src/data/db_store.json
+server/src/data/memento_memory.json
+
+# Production build output
+client/dist/
+client/build/
+
+# Logs & OS artifacts
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+*.zip

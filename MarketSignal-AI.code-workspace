@@ -1,0 +1,21 @@
+{
+  "folders": [
+    {
+      "name": "MarketSignal AI (Root)",
+      "path": "."
+    },
+    {
+      "name": "Frontend (React + Tailwind)",
+      "path": "client"
+    },
+    {
+      "name": "Backend (Node + Express + LLM + Memento)",
+      "path": "server"
+    }
+  ],
+  "settings": {
+    "terminal.integrated.env.windows": {
+      "PATH": "C:\\Users\\HP\\.gemini\antigravity\\scratch\\tools\\node-v20.18.0-win-x64;${env:PATH}"
+    }
+  }
+}
