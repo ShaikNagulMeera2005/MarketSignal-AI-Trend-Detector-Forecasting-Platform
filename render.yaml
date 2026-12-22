@@ -2,7 +2,7 @@ services:
   - type: web
     name: marketsignal-ai
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: cd server && npm install && cd ../client && npm install && npm run build
     startCommand: cd server && npm start
     healthCheckPath: /api/health
@@ -12,6 +12,8 @@ services:
         value: production
       - key: PORT
         value: "5000"
+      - key: USE_JSON_STORE
+        value: "true"
       - key: ALLOW_GUEST_LOGIN
         value: "false"
       - key: PREFERRED_LLM_PROVIDER
@@ -24,8 +26,6 @@ services:
         value: ./src/data/memento_memory.json
       - key: JWT_SECRET
         generateValue: true
-      - key: MONGODB_URI
-        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: OPENAI_API_KEY

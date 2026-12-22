@@ -54,6 +54,19 @@ function saveStoredData(data) {
 }
 
 const connectDB = async () => {
+  const useJsonOnly = process.env.USE_JSON_STORE === 'true' ||
+    (process.env.NODE_ENV === 'production' && !process.env.MONGODB_URI);
+
+  if (useJsonOnly) {
+    ensureDataDirectory();
+    dbState.mode = 'Embedded Persistent Store (JSON File)';
+    dbState.uri = '';
+    dbState.isMongoose = false;
+    dbState.error = null;
+    console.log('📦 [Database] Running in Embedded JSON Store mode (no MongoDB required):', DATA_FILE);
+    return dbState;
+  }
+
   const uri = process.env.MONGODB_URI || 'mongodb://localhost:27017/marketsignal';
   try {
     console.log(`[Database] Attempting connection to MongoDB at: ${uri}`);
